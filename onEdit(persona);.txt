@@ -1,0 +1,14 @@
+onEdit(persona);
+
+className="btn btn-sm btn-outline-primary me-2"
+                        onClick={() => {
+                          alert("Botón Editar clickeado");
+                          // Verificación para ver si persona está correctamente pasada
+                          console.log("Botón Editar clickeado para la persona:", persona);
+                          onEdit(persona); // Llamamos a la función onEdit con la persona seleccionada
+                        }}
+                      >
+                        Editar
+
+
+onClick={() => navigate(`/gestion-personas/${persona.id}`)}

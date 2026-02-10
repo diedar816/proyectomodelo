@@ -1,0 +1,360 @@
+/**
+ * index.css
+ * Archivo de estilos globales y variables CSS
+ * Define las variables fundamentales y estilos base para toda la aplicación
+ */
+
+
+/**
+ * Variables globales CSS
+ * Estas variables son accesibles en toda la aplicación
+ * y proporcionan una forma consistente de mantener
+ * los valores de diseño
+ */
+:root {
+  /* Breakpoints - Puntos de quiebre para diseño responsive */
+  --breakpoint-sm: 320px;  /* Móviles pequeños */
+  --breakpoint-md: 768px;  /* Tablets y móviles en horizontal */
+  --breakpoint-lg: 1024px; /* Tablets grandes y laptops */
+  --breakpoint-xl: 1200px; /* Escritorios y pantallas grandes */
+ 
+  /* Espaciado - Sistema de espaciado consistente */
+  --max-width-desktop: 1200px; /* Ancho máximo del contenido */
+  --padding-desktop: 2rem;     /* Espaciado para escritorio */
+  --padding-tablet: 1.5rem;    /* Espaciado para tablets */
+  --padding-mobile: 1rem;      /* Espaciado para móviles */
+  --padding-small: 0.5rem;     /* Espaciado mínimo */
+ 
+  /* Colores - Paleta de colores principal */
+  --primary-color: #1976D2;    /* Color principal */
+  --primary-hover: #1565C0;    /* Estado hover del color principal */
+  --background-light: #f0f2f5; /* Fondo claro general */
+  --text-dark: #213547;
+  --text-light: #666;
+ 
+  /* Elementos UI */
+  --button-radius: 8px;
+  --card-radius: 12px;
+  --input-radius: 6px;
+ 
+  /* Tipografía */
+  --font-size-base: 16px;
+  --font-size-sm: 14px;
+  --font-size-xs: 12px;
+  --font-size-lg: 18px;
+  --font-size-xl: 24px;
+
+
+  /* Variables de color personalizadas */
+  --background-gradient-start: #E3F2FD;
+  --background-gradient-end: #BBDEFB;
+} /* Fin de variables root */
+
+
+/* Estilos base y reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+/* Estilo global para anclar colores de enlaces */
+a {
+  font-weight: 500;
+  color: var(--primary-color);
+  text-decoration: inherit;
+}
+a:hover {
+  color: var(--primary-hover);
+}
+
+
+/* Cuerpo del documento: centrado y altura completa */
+body {
+  margin: 0;
+  display: flex;
+  justify-content: center;   /* Centrado horizontal */
+  align-items: flex-start;   /* Alineación superior para mejor scroll */
+  min-width: var(--breakpoint-sm);
+  min-height: 100vh;
+  background-color: var(--background-light);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden; /* Prevenir scroll horizontal en móviles */
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+  text-rendering: optimizeLegibility;
+  -webkit-tap-highlight-color: transparent; /* Mejora interacción táctil */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+
+/* Contenedor principal */
+#root {
+  width: 100%;
+  max-width: var(--max-width-desktop);
+  padding: var(--padding-desktop);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+} /* Fin de contenedor root */
+
+
+/* Títulos */
+h1 {
+  font-size: clamp(2em, 5vw, 3.2em); /* Tamaño responsivo */
+  line-height: 1.1;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+
+/* Botones */
+button {
+  border-radius: var(--button-radius);
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  width: auto;
+}
+
+
+button:hover {
+  border-color: var(--primary-color);
+  transform: translateY(-1px);
+}
+
+
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+
+/* Estilos para inputs y formularios */
+.form-input {
+  width: 100%;
+  padding: 0.8em 1em;
+  border: 1px solid #ddd;
+  border-radius: var(--input-radius);
+  font-size: var(--font-size-base);
+  transition: border-color 0.3s ease;
+  background-color: white;
+}
+
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 2px rgba(100, 108, 255, 0.1);
+}
+
+
+.form-group {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+} /* Fin de grupo de formulario */
+
+
+.form-label {
+  font-weight: 500;
+  color: var(--text-dark);
+  font-size: var(--font-size-base);
+}
+
+
+.form-grid {
+  display: grid;
+  gap: 1.5rem;
+  width: 100%;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+} /* Fin de grid de formulario */
+
+
+/* Media Queries para responsividad */
+/* Dispositivos pequeños (smartphones) */
+@media screen and (max-width: 320px) {
+  :root {
+    --font-size-base: 14px;
+  } /* Fin de variables root móvil */
+
+
+  #root {
+    padding: var(--padding-small);
+  } /* Fin de root móvil */
+
+
+  .form-input {
+    padding: 0.7em 0.8em;
+    font-size: 16px; /* Previene zoom en iOS */
+  } /* Fin de input móvil */
+
+
+  .form-grid {
+    gap: 1rem;
+    grid-template-columns: 1fr;
+  } /* Fin de grid móvil */
+
+
+  .form-group {
+    gap: 0.3em;
+  } /* Fin de grupo móvil */
+
+
+  button {
+    padding: 0.5em;
+    width: 100%;
+    font-size: var(--font-size-sm);
+  } /* Fin de botón móvil */
+
+
+  h1 {
+    font-size: 1.5em;
+  } /* Fin de título móvil */
+} /* Fin de media query móvil */
+
+
+/* Dispositivos móviles medianos */
+@media screen and (min-width: 321px) and (max-width: 375px) {
+  #root {
+    padding: var(--padding-mobile);
+  }
+
+
+  .form-input {
+    padding: 0.8em;
+    font-size: 16px;
+  }
+
+
+  .form-grid {
+    gap: 1.2rem;
+    grid-template-columns: 1fr;
+  }
+
+
+  .form-group {
+    gap: 0.4em;
+  }
+
+
+  .form-submit-button {
+    padding: 0.7em 1em;
+    width: 100%;
+    font-size: 0.9rem;
+    min-width: unset;
+  }
+
+
+  .form-button-container {
+    padding: 0 0.5rem;
+  }
+}
+
+
+/* Tablets y móviles grandes */
+@media screen and (min-width: 376px) and (max-width: 768px) {
+  #root {
+    padding: var(--padding-tablet);
+  }
+
+
+  .form-input {
+    padding: 0.8em 1em;
+    font-size: 16px;
+    max-width: 100%;
+  }
+
+
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 1rem;
+  }
+
+
+  .form-group {
+    max-width: 100%;
+  }
+
+
+  .form-label {
+    font-size: var(--font-size-base);
+  }
+
+
+  .form-submit-button {
+    padding: 0.8em 1.5em;
+    width: min(100%, 350px);
+    font-size: 0.95rem;
+  }
+
+
+  .form-button-container {
+    padding: 0 1rem;
+  }
+}
+
+
+/* Laptops y tablets grandes */
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+  #root {
+    padding: var(--padding-desktop);
+    max-width: 90%;
+  }
+}
+
+
+/* Ajustes de orientación para móviles */
+@media screen and (max-height: 480px) and (orientation: landscape) {
+  body {
+    align-items: flex-start;
+  }
+
+
+  #root {
+    min-height: auto;
+    padding: var(--padding-mobile);
+  }
+
+
+  .form-container {
+    margin: var(--padding-mobile) 0;
+  }
+}
+
+
+/* Soporte para pantallas de alta densidad */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+
+/* Tema claro preferido */
+@media (prefers-color-scheme: light) {
+  :root {
+    color: var(--text-dark);
+    background-color: #ffffff;
+  } /* Fin de variables tema claro */
+
+
+  a:hover {
+    color: var(--primary-hover);
+  } /* Fin de enlaces tema claro */
+
+
+  button {
+    background-color: #f9f9f9;
+  } /* Fin de botones tema claro */
+} /* Fin de tema claro */

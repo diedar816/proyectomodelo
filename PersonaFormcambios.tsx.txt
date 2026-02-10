@@ -1,0 +1,121 @@
+PersonaFormcambios.tsx
+
+import React, { useState, useEffect } from "react";
+import { createPersona, updatePersona } from "../services/personaService";
+import type { Persona } from "../types";
+
+// Definir las propiedades que recibe el componente
+interface PersonaFormProps {
+  onPersonaCreated: (persona: Persona) => void;  // Función para enviar la nueva persona al componente padre
+  personaToEdit?: Persona | null;  // Persona que se va a editar, puede ser undefined o null
+}
+
+const PersonaForm: React.FC<PersonaFormProps> = ({ onPersonaCreated, personaToEdit }) => {
+  // Estados para los valores del formulario
+  const [nombre, setNombre] = useState(personaToEdit?.nombre || "");
+  const [telefono, setTelefono] = useState(personaToEdit?.telefono || "");
+  const [correo, setCorreo] = useState(personaToEdit?.correo || "");
+  const [cargo, setCargo] = useState(personaToEdit?.cargo || "");
+  const [ubicacion, setUbicacion] = useState(personaToEdit?.ubicacion || "");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errors, setErrors] = useState<any>({});
+
+  // Función para manejar el envío del formulario
+  const handleSubmit = async (event: React.FormEvent) => {
+    event.preventDefault(); // Prevenir el comportamiento predeterminado del formulario
+    setIsSubmitting(true);
+
+    const nuevaPersona: Omit<Persona, "id"> = {
+      nombre,
+      telefono,
+      correo,
+      cargo,
+      ubicacion,
+    };
+
+    try {
+      if (personaToEdit) {
+        // Si estamos editando una persona, se envía el ID
+        nuevaPersona.id = personaToEdit.id;
+        const updatedPersona = await updatePersona(nuevaPersona.id, nuevaPersona);
+        onPersonaCreated(updatedPersona); // Enviar al componente padre
+      } else {
+        // Si no estamos editando, se crea una nueva persona
+        const createdPersona = await createPersona(nuevaPersona);
+        onPersonaCreated(createdPersona);
+      }
+      // Limpiar el formulario después de enviar
+      setNombre("");
+      setTelefono("");
+      setCorreo("");
+      setCargo("");
+      setUbicacion("");
+    } catch (error) {
+      console.error("❌ Error:", error);
+      setErrors({ form: "Error al guardar la persona. Intenta más tarde." });
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <div>
+        <label htmlFor="nombre">Nombre</label>
+        <input
+          type="text"
+          id="nombre"
+          value={nombre}
+          onChange={(e) => setNombre(e.target.value)}
+          required
+        />
+      </div>
+      <div>
+        <label htmlFor="telefono">Teléfono</label>
+        <input
+          type="text"
+          id="telefono"
+          value={telefono}
+          onChange={(e) => setTelefono(e.target.value)}
+          required
+        />
+      </div>
+      <div>
+        <label htmlFor="correo">Correo</label>
+        <input
+          type="email"
+          id="correo"
+          value={correo}
+          onChange={(e) => setCorreo(e.target.value)}
+          required
+        />
+      </div>
+      <div>
+        <label htmlFor="cargo">Cargo</label>
+        <input
+          type="text"
+          id="cargo"
+          value={cargo}
+          onChange={(e) => setCargo(e.target.value)}
+          required
+        />
+      </div>
+      <div>
+        <label htmlFor="ubicacion">Ubicación</label>
+        <input
+          type="text"
+          id="ubicacion"
+          value={ubicacion}
+          onChange={(e) => setUbicacion(e.target.value)}
+          required
+        />
+      </div>
+      {errors.form && <div>{errors.form}</div>} {/* Mostrar errores */}
+      <button type="submit" disabled={isSubmitting}>
+        {isSubmitting ? "Guardando..." : "Guardar"}
+      </button>
+    </form>
+  );
+};
+
+export default PersonaForm;

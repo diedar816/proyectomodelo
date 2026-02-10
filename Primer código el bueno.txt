@@ -1,0 +1,187 @@
+Primer código el bueno
+
+personaService.ts
+
+
+// src/services/personaService.ts
+import axios from "axios";
+import type { Persona } from "../types";
+
+
+// Definimos la URL base de nuestro backend
+const API_URL = "http://localhost:3000/persona";
+
+
+// Función para obtener todas las personas desde el backend
+export const getAllItems = async (): Promise<Persona[]> => {
+  try {
+    const response = await axios.get(`${API_URL}/getall`);
+    return response.data;
+  } catch (error) {
+    console.error("Error al obtener los funcionarios:", error);
+    throw error;
+  }
+};
+// Función para crear una nueva persona
+export const createPersona = async (persona: Omit<Persona, 'id'>) => {
+  try {
+    const response = await axios.post(API_URL, persona); // Realiza una solicitud POST para crear una persona
+    console.log("Respuesta del backend:", response); // Esto ayudará a depurar
+    return response.data; // Retorna los datos de la persona creada
+  } catch (error) {
+    console.error("Error al crear persona:", error);
+    throw error; // Lanza el error para que pueda ser manejado por el componente
+  }
+};
+
+
+// Función para actualizar una persona
+export const updatePersona = async (id: number, persona: Persona) => {
+  try {
+    const response = await axios.patch(`${API_URL}/${id}`, persona); // Realiza una solicitud PATCH para actualizar una persona
+    return response.data; // Retorna los datos de la persona actualizada
+  } catch (error) {
+    console.error("Error al actualizar persona:", error);
+  }
+};
+
+
+// Función para eliminar una persona
+export const deletePersona = async (id: number) => {
+  try {
+    await axios.delete(`${API_URL}/${id}`); // Realiza una solicitud DELETE para eliminar la persona
+    return true; // Si la eliminación es exitosa, retorna true
+  } catch (error) {
+    console.error("Error al eliminar persona:", error);
+    return false; // Si ocurre un error, retorna false
+  }
+};
+
+
+Segundo código no tan bueno
+
+// src/services/personaService.ts
+import axios from 'axios';
+import type { Persona } from '../types';
+
+const API_URL = 'http://localhost:3000/api/persona'; // Reemplaza con la URL de tu API
+
+// Obtener todos los funcionarios
+export const getAllItems = async (): Promise<Persona[]> => {
+  try {
+    const response = await axios.get(API_URL);
+    return response.data; // Suponiendo que la API devuelve un array de personas
+  } catch (error) {
+    console.error("Error al obtener la lista de funcionarios:", error);
+    throw new Error('Error al obtener la lista de funcionarios');
+  }
+};
+
+// Obtener una persona por su ID
+export const getPersonaById = async (id: number): Promise<Persona> => {
+  try {
+    const response = await axios.get(`${API_URL}/${id}`);
+    return response.data; // Suponiendo que la API devuelve una persona con ese ID
+  } catch (error) {
+    console.error(`Error al obtener la persona con ID ${id}:`, error);
+    throw new Error(`Error al obtener la persona con ID ${id}`);
+  }
+};
+
+// Crear una nueva persona
+export const createPersona = async (persona: Persona): Promise<Persona> => {
+  try {
+    const response = await axios.post(API_URL, persona);
+    return response.data; // Suponiendo que la API devuelve la persona creada
+  } catch (error) {
+    console.error("Error al crear la persona:", error);
+    throw new Error('Error al crear la persona');
+  }
+};
+
+// Actualizar una persona existente
+export const updatePersona = async (id: number, persona: Persona): Promise<Persona> => {
+  try {
+    const response = await axios.put(`${API_URL}/${id}`, persona);
+    return response.data; // Suponiendo que la API devuelve la persona actualizada
+  } catch (error) {
+    console.error(`Error al actualizar la persona con ID ${id}:`, error);
+    throw new Error(`Error al actualizar la persona con ID ${id}`);
+  }
+};
+
+// Eliminar una persona por ID
+export const deletePersona = async (id: number): Promise<void> => {
+  try {
+    await axios.delete(`${API_URL}/${id}`);
+  } catch (error) {
+    console.error(`Error al eliminar la persona con ID ${id}:`, error);
+    throw new Error(`Error al eliminar la persona con ID ${id}`);
+  }
+};
+  
+
+tercer código para probar
+
+// src/services/personaService.ts
+import axios from "axios";
+import type { Persona } from "../types";
+
+// Definimos la URL base de nuestro backend
+const API_URL = "http://localhost:3000/persona";
+
+// Función para obtener todas las personas desde el backend
+export const getAllItems = async (): Promise<Persona[]> => {
+  try {
+    const response = await axios.get(`${API_URL}/getall`);
+    return response.data;
+  } catch (error) {
+    console.error("Error al obtener los funcionarios:", error);
+    throw error;
+  }
+};
+
+// Función para obtener una persona por su ID
+export const getPersonaById = async (id: number): Promise<Persona> => {
+  try {
+    const response = await axios.get(`${API_URL}/${id}`);
+    return response.data; // Retorna la persona encontrada por ID
+  } catch (error) {
+    console.error(`Error al obtener la persona con ID ${id}:`, error);
+    throw new Error(`Error al obtener la persona con ID ${id}`);
+  }
+};
+
+// Función para crear una nueva persona
+export const createPersona = async (persona: Omit<Persona, 'id'>) => {
+  try {
+    const response = await axios.post(API_URL, persona); // Realiza una solicitud POST para crear una persona
+    console.log("Respuesta del backend:", response); // Esto ayudará a depurar
+    return response.data; // Retorna los datos de la persona creada
+  } catch (error) {
+    console.error("Error al crear persona:", error);
+    throw error; // Lanza el error para que pueda ser manejado por el componente
+  }
+};
+
+// Función para actualizar una persona
+export const updatePersona = async (id: number, persona: Persona) => {
+  try {
+    const response = await axios.patch(`${API_URL}/${id}`, persona); // Realiza una solicitud PATCH para actualizar una persona
+    return response.data; // Retorna los datos de la persona actualizada
+  } catch (error) {
+    console.error("Error al actualizar persona:", error);
+  }
+};
+
+// Función para eliminar una persona
+export const deletePersona = async (id: number) => {
+  try {
+    await axios.delete(`${API_URL}/${id}`); // Realiza una solicitud DELETE para eliminar la persona
+    return true; // Si la eliminación es exitosa, retorna true
+  } catch (error) {
+    console.error("Error al eliminar persona:", error);
+    return false; // Si ocurre un error, retorna false
+  }
+};
+

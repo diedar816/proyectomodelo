@@ -1,0 +1,609 @@
+/**
+ * Estilos principales de layout para la aplicación - v2
+ * Actualizado con sistema de variables CSS y mejor organización
+ * Organizado por secciones:
+ * - Variables y estilos globales
+ * - Layout principal
+ * - Contenedores comunes
+ * - Header
+ * - Navegación
+ * - Main content
+ * - Aside
+ * - Section
+ * - Footer
+ * - Media Queries
+ */
+
+
+/* Variables y estilos globales */
+:root {
+  /* Colores */
+  --primary-color: #1976D2;
+  --primary-hover: #1565C0;
+  --background-gradient-start: #E3F2FD;
+  --background-gradient-end: #BBDEFB;
+  --text-color: #333;
+  --text-light: #666;
+  --white: #fff;
+  --border-color: #000;
+ 
+  /* Espaciado */
+  --spacing-xs: 8px;
+  --spacing-sm: 16px;
+  --spacing-md: 20px;
+  --spacing-lg: 30px;
+  --spacing-xl: 40px;
+ 
+  /* Bordes y sombras */
+  --border-radius: 8px;
+  --shadow-sm: 0 2px 4px rgba(0,0,0,0.1);
+ 
+  /* Tipografía */
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+} /* Fin de variables globales */
+
+
+/* Estilos base */
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  color: var(--text-color);
+} /* Fin de estilos base del body */
+
+
+/* Layout principal */
+.app-container {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--background-gradient-start);
+} /* Fin de contenedor principal */
+
+
+/* Header */
+.header {
+  background: var(--white);
+  padding: var(--spacing-md) 0;
+  box-shadow: var(--shadow-sm);
+  width: 100%;
+} /* Fin de header */
+
+
+.header-content {
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: 0 var(--spacing-lg);
+} /* Fin de contenido del header */
+
+
+.header-logo {
+  height: 60px;
+  width: 200px;
+  background-color: var(--white);
+  padding: var(--spacing-xs);
+  border-radius: var(--border-radius);
+  object-fit: contain;
+} /* Fin de logo del header */
+
+
+.header-title {
+  color: var(--primary-color);
+  margin: 0;
+  font-size: 28px;
+  font-weight: 600;
+} /* Fin de título del header */
+
+
+/* Navegación */
+.nav {
+  background: var(--primary-color);
+  padding: var(--spacing-xs) 0;
+  color: var(--white);
+} /* Fin de navegación */
+
+
+.nav-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  padding: 0 var(--spacing-md);
+} /* Fin de contenido de navegación */
+
+
+.nav-buttons {
+  display: flex;
+  gap: var(--spacing-md);
+} /* Fin de contenedor de botones de navegación */
+
+
+.nav-button {
+  background: transparent;
+  border: none;
+  color: var(--white);
+  cursor: pointer;
+  padding: var(--spacing-xs) var(--spacing-md);
+  font-size: 1rem;
+  border-radius: var(--border-radius);
+  transition: all 0.3s ease;
+} /* Fin de botón de navegación */
+
+
+.nav-button:hover {
+  background-color: rgba(255,255,255,0.1);
+} /* Fin de hover en botón de navegación */
+
+
+.nav-button.active {
+  background: rgba(255,255,255,0.1);
+} /* Fin de estado activo del botón de navegación */
+
+
+/* Main content */
+.main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--background-gradient-start);
+  min-height: 607px;
+  padding: var(--spacing-xl) var(--spacing-md);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+
+.container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-md);
+}/* Fin de contenedor general */
+
+
+.main-grid {
+  display: flex;
+  gap: var(--spacing-xl);
+  align-items: stretch;
+  justify-content: center;
+  width: 100%;
+  min-width: 954px;
+  max-width: 1400px;
+  min-height: 607px;
+  margin: 0 auto;
+  padding: 0;
+  box-sizing: border-box;
+} /* Fin de grid principal */
+
+
+/* Aside */
+.aside {
+  width: 280px;
+  flex-shrink: 0;
+  background: var(--white);
+  padding: var(--spacing-lg);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-sm);
+  min-height: 500px;
+} /* Fin de barra lateral */
+
+
+.aside-title {
+  color: var(--primary-color);
+  font-size: 1.25rem;
+  margin: 0 0 var(--spacing-md) 0;
+  font-weight: 600;
+} /* Fin de título de barra lateral */
+
+
+.aside-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+} /* Fin de contenido de barra lateral */
+
+
+.aside-text {
+  margin: 0;
+  color: var(--text-light);
+  line-height: 1.5;
+} /* Fin de texto de barra lateral */
+
+
+/* Section */
+.section {
+  flex: 1;
+  width: 100%;
+  min-width: 654px;
+  max-width: 1000px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+} /* Fin de sección principal */
+
+
+/* Formulario */
+.form-container {
+  background: var(--white);
+  padding: var(--spacing-xl);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-sm);
+  width: 100%;
+  min-height: 607px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+} /* Fin de contenedor de formulario */
+
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--spacing-xl);
+  width: 100%;
+  margin-top: var(--spacing-md);
+  padding: var(--spacing-md);
+  align-items: stretch;
+} /* Fin de grid de formulario */
+
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-md);
+  min-height: 85px;
+} /* Fin de grupo de formulario */
+
+
+.form-label {
+  color: var(--text-color);
+  font-weight: 500;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+} /* Fin de etiqueta de formulario */
+
+
+.form-input {
+  padding: var(--spacing-sm);
+  border-radius: var(--border-radius);
+  border: 1px solid #ddd;
+  font-size: 1rem;
+  width: 100%;
+  box-sizing: border-box;
+} /* Fin de input de formulario */
+
+
+.form-button-container {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--spacing-xl);
+  grid-column: 1 / -1;
+  width: 100%;
+  padding: 0 var(--spacing-md);
+} /* Fin de contenedor de botón de formulario */
+
+
+.form-submit-button {
+  padding: var(--spacing-md) var(--spacing-xl);
+  font-size: clamp(0.875rem, 2vw, 1rem);
+  background-color: var(--primary-color);
+  color: var(--white);
+  border: none;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-sm);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  min-width: min(200px, 90%);
+  width: 100%;
+  max-width: 400px;
+} /* Fin de botón de envío de formulario */
+
+
+.form-submit-button:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-1px);
+} /* Fin de hover en botón de envío */
+
+
+/* Footer */
+.footer {
+  background: var(--primary-color);
+  color: var(--white);
+  padding: var(--spacing-md) 0;
+  margin-top: auto;
+} /* Fin de footer */
+
+
+.footer-content {
+  text-align: center;
+  padding: 0 var(--spacing-xl);
+} /* Fin de contenido del footer */
+
+
+/* Media Queries */
+@media screen and (max-width: 1200px) {
+  .container {
+    max-width: 100%;
+  } /* Fin de contenedor responsive */
+ 
+  .main-grid {
+    gap: var(--spacing-lg);
+    padding: 0 var(--spacing-md);
+    overflow-x: auto;
+  } /* Fin de grid principal responsive */
+ 
+  .form-grid {
+    gap: var(--spacing-md) var(--spacing-lg);
+  } /* Fin de grid de formulario responsive */
+} /* Fin de media query 1200px */
+
+
+@media screen and (min-width: 954px) {
+  .app-container {
+    min-width: 954px;
+  } /* Fin de contenedor app responsive */
+ 
+  .main {
+    overflow-x: auto;
+  } /* Fin de main responsive */
+ 
+  .main-grid,
+  .container,
+  .header-content {
+    min-width: 954px;
+  } /* Fin de anchos mínimos responsive */
+ 
+  .section {
+    min-width: 600px;
+  } /* Fin de sección responsive */
+ 
+  .aside {
+    min-height: 607px;
+  } /* Fin de aside responsive */
+ 
+  .form-container {
+    min-height: 607px;
+  } /* Fin de contenedor de formulario responsive */
+} /* Fin de media query 954px */
+
+
+@media screen and (max-width: 953px) {
+  .main,
+  .main-grid {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  } /* Fin de scroll táctil */
+} /* Fin de media query 953px */
+
+
+@media (max-width: 1024px) {
+  .main-grid {
+    gap: var(--spacing-lg);
+  } /* Fin de espaciado grid principal 1024px */
+ 
+  .aside {
+    width: 250px;
+  } /* Fin de ancho barra lateral 1024px */
+} /* Fin de media query 1024px */
+
+
+@media (max-width: 992px) {
+  .container {
+    padding: 0 var(--spacing-lg);
+  } /* Fin de padding contenedor 992px */
+ 
+  .main-grid {
+    gap: var(--spacing-md);
+  } /* Fin de espaciado grid principal 992px */
+ 
+  .aside {
+    flex: 0 0 250px;
+  } /* Fin de tamaño barra lateral 992px */
+ 
+  .section {
+    max-width: 700px;
+  } /* Fin de ancho máximo sección 992px */
+} /* Fin de media query 992px */
+
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 var(--spacing-md);
+  } /* Fin de padding contenedor móvil */
+ 
+  .header-content {
+    flex-direction: column;
+    text-align: center;
+  } /* Fin de layout header móvil */
+
+
+  .main {
+    padding: var(--spacing-lg) var(--spacing-md);
+  } /* Fin de padding main móvil */
+
+
+  .main-grid {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    max-width: 600px;
+    min-width: unset;
+  } /* Fin de layout grid principal móvil */
+    .aside {
+    flex: none;
+    width: 100%;
+    max-width: 600px;
+  } /* Fin de barra lateral móvil */
+
+
+  .form-container {
+    padding: var(--spacing-md);
+    min-height: auto;
+  } /* Fin de contenedor formulario móvil */
+
+
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-xl);
+    padding: var(--spacing-lg);
+    max-width: 500px;
+    margin: 0 auto;
+  } /* Fin de grid formulario móvil */
+
+
+  .form-group {
+    margin-bottom: var(--spacing-lg);
+    min-height: 120px;
+    background-color: rgba(255, 255, 255, 0.5);
+    padding: var(--spacing-md);
+    border-radius: var(--border-radius);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  } /* Fin de grupo de formulario móvil */
+
+
+  .form-input {
+    padding: 1em var(--spacing-md);
+    font-size: 16px; /* Previene zoom en iOS */
+    height: 56px;
+    border: 2px solid #ddd;
+    transition: all 0.3s ease;
+  } /* Fin de input de formulario móvil */
+
+
+  .form-label {
+    font-size: 1.1rem;
+    margin-bottom: 0.5em;
+    color: var(--text-dark);
+  } /* Fin de etiqueta de formulario móvil grande */
+
+
+  .form-label {
+    font-size: 1rem;
+    margin-bottom: 0.3em;
+  } /* Fin de etiqueta de formulario móvil */
+
+
+  .form-button-container {
+    padding: var(--spacing-md);
+  } /* Fin de contenedor de botón móvil */
+
+
+  .form-submit-button {
+    width: 100%;
+    max-width: 100%;
+    padding: var(--spacing-md);
+  }
+ 
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+  }
+ 
+  .section {
+    width: 100%;
+    max-width: 100%;
+  }
+ 
+  .form-container {
+    padding: var(--spacing-lg);
+  }
+}
+
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 var(--spacing-sm);
+  } /* Fin de padding contenedor móvil pequeño */
+
+
+  .nav-buttons {
+    width: 100%;
+    justify-content: center;
+  } /* Fin de botones nav móvil pequeño */
+
+
+  .header-logo {
+    width: 150px;
+    height: 45px;
+  } /* Fin de logo móvil pequeño */
+
+
+  .header-title {
+    font-size: 1.25rem;
+  }
+ 
+  .main {
+    padding: var(--spacing-md);
+  }
+ 
+  .form-container {
+    padding: var(--spacing-sm);
+  }
+
+
+  .form-grid {
+    gap: 2rem;
+    padding: var(--spacing-sm);
+    width: 90%;
+  }
+
+
+  .form-group {
+    min-height: 130px;
+    padding: var(--spacing-md) var(--spacing-sm);
+  }
+
+
+  .form-input {
+    height: 60px;
+    font-size: 16px;
+    padding: 1.2em var(--spacing-md);
+    border-width: 2px;
+  }
+
+
+  .form-label {
+    font-size: 1.1rem;
+    margin-bottom: 0.8em;
+  }
+ 
+  .form-submit-button {
+    width: 100%;
+    height: 52px;
+  }
+}
+
+
+@media (min-width: 954px) {
+  .main-grid,
+  .container,
+  .header-content,
+  .main {
+    min-width: 954px;
+  } /* Fin de anchos mínimos desktop */
+ 
+  .section {
+    min-width: 600px;
+  } /* Fin de ancho mínimo sección desktop */
+ 
+  .aside {
+    min-height: 500px;
+  } /* Fin de altura mínima aside desktop */
+ 
+  .form-container {
+    min-height: 500px;
+  } /* Fin de altura mínima formulario desktop */
+} /* Fin de media query desktop */
+

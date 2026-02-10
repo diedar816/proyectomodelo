@@ -1,0 +1,23 @@
+/* Personalizaciones de Bootstrap */
+.btn-primary {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+
+
+.text-primary {
+  color: var(--primary-color) !important;
+}
+
+
+.bg-primary {
+  background-color: var(--primary-color) !important;
+}
+

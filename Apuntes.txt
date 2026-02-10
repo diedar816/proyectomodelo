@@ -1,0 +1,20 @@
+Luz Dary Alarcón Alarcón
+
+Lina Maria Rodriguez Mayorga
+
+Ahora en una carpeta frontend, se quiere crear un proyecto en react vite con la version 18.2.0, no con con la 19 que es inestable.  Importante lo anterior. Que trabaje typescript y preveer todo lo necesario para que no hayan incompatibilidades con nest.js versión 11.0.7 , que es la version del backend con la cual va a comunicarse
+
+
+Antes que todo, para que estes enterado, dentro de la carpeta src, esta creada una subcarpeta llamada persona y dentro de persona esta la subcarpeta llamada dto. Dentro de la subcarpeta persona estara el archivo persona.entity.ts. Luego te agradezco modifiques el app.module.ts
+
+¿Quieres que ahora trabajemos en alguna de estas cosas?
+
+Conectar con un frontend
+
+Agregar validaciones (para asegurar datos correctos)
+
+Documentar la API con Swagger
+
+Añadir autenticación (por ejemplo, con JWT)
+
+Subir el proyecto a una nube (como Render, Vercel, o una VPS)
